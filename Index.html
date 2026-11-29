@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] } } } };</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <?!= include('Styles'); ?>
+</head>
+<body class="antialiased text-slate-900">
+  <div class="bg-mesh"></div>
+
+  <!-- Splash -->
+  <div id="splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-50">
+    <div class="w-14 h-14 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-xl">
+      <span class="spinner"></span>
+    </div>
+    <p class="mt-4 text-sm font-semibold text-slate-500">Memuat WarungKu…</p>
+  </div>
+
+  <!-- Login -->
+  <section id="login" class="min-h-screen flex items-center justify-center p-5">
+    <div class="glass rounded-[32px] p-7 sm:p-8 w-full max-w-sm text-center fade-in">
+      <div class="mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30">
+        <i data-lucide="store" class="w-8 h-8"></i>
+      </div>
+      <h1 class="mt-5 text-2xl font-extrabold tracking-tight">WarungKu Pro</h1>
+      <p class="text-slate-500 text-sm mt-1">Masukkan PIN untuk melanjutkan</p>
+      <div id="pin-dots" class="flex justify-center gap-3 my-7"></div>
+      <div id="keypad" class="grid grid-cols-3 gap-3"></div>
+      <button id="btn-login" onclick="doLogin()" class="btn-primary w-full h-13 mt-5">Masuk</button>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="hidden">
+    <aside class="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col p-5 sidebar z-40">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30">
+          <i data-lucide="store" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="font-extrabold leading-tight truncate" id="side-store">Warung</p>
+          <p class="text-xs text-slate-500">WarungKu Pro</p>
+        </div>
+      </div>
+      <nav id="side-nav" class="mt-8 space-y-1 flex-1"></nav>
+      <button onclick="logout()" class="nav-item text-rose-600"><i data-lucide="log-out" class="w-[18px] h-[18px]"></i><span>Keluar</span></button>
+    </aside>
+
+    <div class="lg:pl-64 min-h-screen">
+      <header class="sticky top-0 z-30 px-4 sm:px-8 py-3.5 topbar flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider" id="today-label"></p>
+          <h2 id="page-title" class="text-xl font-extrabold tracking-tight truncate"></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-flex badge bg-emerald-50 text-emerald-700 border border-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Tersinkron
+          </span>
+          <button onclick="go('kasir')" class="btn-primary h-10 px-4 text-sm"><i data-lucide="scan-line" class="w-4 h-4"></i><span class="hidden sm:inline">Kasir</span></button>
+        </div>
+      </header>
+      <main id="view" class="px-4 sm:px-8 py-5 sm:py-7 pb-36 lg:pb-12 max-w-7xl mx-auto"></main>
+    </div>
+
+    <nav id="bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 flex bottombar pb-safe"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed top-4 inset-x-0 z-[70] flex flex-col items-center gap-2 pointer-events-none px-4"></div>
+  <div id="print-area"></div>
+
+  <?!= include('App'); ?>
+</body>
+</html>
